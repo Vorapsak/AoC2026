@@ -11,14 +11,22 @@ fn part_one(input: Vec<char>) -> usize {
             if pointer.to_char() == *c {break;}
         }
     }
-    
-
     distance
 }
 
 #[part_two]
-fn part_two(_: String) -> &'static str {
-    "incomplete"
+fn part_two(mut input: Vec<char>) -> usize {
+    input.sort_by_key(|col| to_priority(col));
+    let mut pointer = Color::R;
+    let mut distance = 0;
+    for c in input.iter() {
+        loop {
+            pointer = pointer.next();
+            distance += 1;
+            if pointer.to_char() == *c {break;}
+        }
+    }
+    distance
 }
 
 #[derive(Debug)]
@@ -53,6 +61,19 @@ impl Color {
             Color::V => 'v',
         }
     }
+
 }
 
-harness!();
+    fn to_priority(c: &char) -> usize {
+        match *c {
+            'r' => 0,
+            'o' => 5,
+            'y' => 4,
+            'g' => 3,
+            'b' => 2,
+            'v' => 1,
+            _ => todo!(),
+        }
+    }
+
+harness!(part_1: 3960, part_2: 6445);

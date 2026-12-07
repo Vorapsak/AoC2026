@@ -1,10 +1,15 @@
 [workspace]
 members = [
+    "five",
+    "four",
     "one",
+    "seven",
+    "six",
     "support/advent",
     "support/advent_macro",
     "support/parse",
     "support/parse_macro",
+    "three",
     "two",
 ]
 resolver = "2"
